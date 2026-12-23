@@ -1,0 +1,86 @@
+mod main
+import physics
+import creatures
+import arena_svg
+
+fn fmt_row(tick: i64, fa: str, fe: i64, ta: str, te: i64, ha: str, he: i64, tr: i64, tot: i64) -> str {
+    let p1: str = str_concat("<tr><td>", str_concat(i64_to_str(tick), str_concat("</td><td>", str_concat(fa, str_concat(" / ", str_concat(i64_to_str(fe), "</td><td>"))))))
+    let p2: str = str_concat(ta, str_concat(" / ", str_concat(i64_to_str(te), str_concat("</td><td>", str_concat(ha, str_concat(" / ", str_concat(i64_to_str(he), "</td><td>")))))))
+    let p3: str = str_concat(i64_to_str(tr), str_concat("</td><td>", str_concat(i64_to_str(tot), "</td></tr>")))
+    return str_concat(p1, str_concat(p2, p3))
+}
+
+fn run_arena() -> i64 uses [IO, FS.Write("./memory/*")] {
+    print("=== Terrarium v0.1 — Living Ecosystem & Conservation Arena ===")
+    let forager: ForagerBrain = ForagerBrain { harvest_bonus: 15 }
+    let trader: TraderBrain = TraderBrain { risk_floor: 400 }
+    let hoarder: HoarderBrain = HoarderBrain { reserve_target: 3200 }
+
+    let mut fe: i64 = 3000
+    let mut te: i64 = 3000
+    let mut he: i64 = 3000
+    let mut treasury: i64 = 0
+    let initial_total: i64 = fe + te + he + treasury
+    let mut food: i64 = 12
+    let tax_bps: i64 = 250
+    let mut rows: str = ""
+    let mut tick: i64 = 1
+
+    while tick <= 10 {
+        let fa: str = step_brain(forager, fe, food)
+        let ta: str = step_brain(trader, te, food)
+        let ha: str = step_brain(hoarder, he, food)
+
+        if fe >= 120 {
+            let fee: i64 = tax_amount(120, tax_bps)
+            let pkt: EnergyPacket = EnergyPacket { amount: 120 }
+            let net: i64 = transfer_energy(pkt, tax_bps)
+            assert(net + fee == 120)
+            fe = fe - 120
+            te = te + net
+            treasury = treasury + fee
+        }
+        if te >= 80 {
+            let fee: i64 = tax_amount(80, tax_bps)
+            let pkt: EnergyPacket = EnergyPacket { amount: 80 }
+            let net: i64 = transfer_energy(pkt, tax_bps)
+            assert(net + fee == 80)
+            te = te - 80
+            he = he + net
+            treasury = treasury + fee
+        }
+        if he >= 40 {
+            let fee: i64 = tax_amount(40, tax_bps)
+            let pkt: EnergyPacket = EnergyPacket { amount: 40 }
+            let net: i64 = transfer_energy(pkt, tax_bps)
+            assert(net + fee == 40)
+            he = he - 40
+            fe = fe + net
+            treasury = treasury + fee
+        }
+
+        let total_now: i64 = fe + te + he + treasury
+        assert(total_now == initial_total)
+        rows = str_concat(rows, fmt_row(tick, fa, fe, ta, te, ha, he, treasury, total_now))
+        if food > 0 {
+            food = food - 1
+        }
+        tick = tick + 1
+    }
+
+    let html: str = render_terrarium_html(fe, te, he, treasury, initial_total, 10, rows)
+    match fs_write("./memory/terrarium.html", html) {
+        Ok(_) => print("terrarium snapshot saved: ./memory/terrarium.html"),
+        Err(e) => print(str_concat("write error: ", e)),
+    }
+    print(str_concat("conserved_total=", str_concat(i64_to_str(fe + te + he + treasury), str_concat(" forager=", str_concat(i64_to_str(fe), str_concat(" trader=", str_concat(i64_to_str(te), str_concat(" hoarder=", str_concat(i64_to_str(he), str_concat(" treasury=", i64_to_str(treasury)))))))))))
+    return 0
+}
+
+pub fn main() -> i64 uses [IO, FS.Write("./memory/*")] {
+    let rc: i64 = run_arena()
+    let live: i64 = rc_live()
+    print(str_concat("perceus_rc_live=", i64_to_str(live)))
+    assert(live == 0)
+    return rc
+}

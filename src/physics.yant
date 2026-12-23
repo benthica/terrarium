@@ -1,0 +1,48 @@
+mod physics
+
+pub linear struct EnergyPacket {
+    amount: i64,
+}
+
+pub fn clamp_energy(e: i64) -> i64
+    post(r) => r >= 0 && r <= 10000
+{
+    if e < 0 {
+        return 0
+    }
+    if e > 10000 {
+        return 10000
+    }
+    return e
+}
+
+pub fn tax_amount(amount: i64, tax_bps: i64) -> i64
+    post(r) => r >= 0
+{
+    let safe_amt: i64 = clamp_energy(amount)
+    let safe_bps: i64 = clamp_energy(tax_bps)
+    return (safe_amt * safe_bps) / 10000
+}
+
+pub fn transfer_energy(pkt: EnergyPacket, tax_bps: i64) -> i64
+    post(r) => r >= 0 && r <= 10000
+{
+    let raw_amt: i64 = pkt.amount
+    let safe_amt: i64 = clamp_energy(raw_amt)
+    let fee: i64 = tax_amount(safe_amt, tax_bps)
+    return clamp_energy(safe_amt - fee)
+}
+
+pub fn test_physics_conservation() {
+    assert(clamp_energy(-50) == 0)
+    assert(clamp_energy(500) == 500)
+    assert(clamp_energy(25000) == 10000)
+    let gross: i64 = 1000
+    let bps: i64 = 250
+    let fee: i64 = tax_amount(gross, bps)
+    let pkt: EnergyPacket = EnergyPacket { amount: gross }
+    let net: i64 = transfer_energy(pkt, bps)
+    assert(fee == 25)
+    assert(net == 975)
+    assert(net + fee == gross)
+}

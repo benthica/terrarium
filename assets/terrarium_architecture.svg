@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#134E4A"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="300" fill="#F7F8FA" rx="10" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="1" y="1" width="958" height="44" fill="#134E4A" rx="9"/>
+  <text x="24" y="29" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#F7F8FA">yantna/terrarium (v0.1.0) — Living Ecosystem &amp; Conservation Arena</text>
+  <text x="936" y="29" text-anchor="end" font-family="ui-monospace, monospace" font-size="12" fill="#CCFBF1">Yant v2.9 • Linear EnergyPacket • rc_live=0</text>
+  <rect x="24" y="72" width="195" height="164" rx="8" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+  <rect x="24" y="72" width="195" height="28" rx="7" fill="#134E4A"/>
+  <text x="121" y="91" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F8FA">src/physics.yant</text>
+  <text x="36" y="124" font-family="ui-monospace, monospace" font-size="11" fill="#1E293B">linear EnergyPacket</text>
+  <text x="36" y="146" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">E219_USE_AFTER_MOVE</text>
+  <text x="36" y="168" font-family="ui-monospace, monospace" font-size="10.5" fill="#B45309">SMT2: 0 &lt;= E &lt;= 10000</text>
+  <text x="36" y="192" font-family="ui-monospace, monospace" font-size="10.5" fill="#134E4A">Zero Energy Creation</text>
+  <line x1="219" y1="154" x2="262" y2="154" stroke="#134E4A" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <rect x="266" y="72" width="210" height="164" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+  <rect x="266" y="72" width="210" height="28" rx="7" fill="#B45309"/>
+  <text x="371" y="91" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F8FA">src/creatures.yant</text>
+  <text x="278" y="124" font-family="ui-monospace, monospace" font-size="11" fill="#1E293B">trait CreatureBrain</text>
+  <text x="278" y="146" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">Forager | Trader | Hoarder</text>
+  <text x="278" y="168" font-family="ui-monospace, monospace" font-size="10.5" fill="#134E4A">Pure Closures (uses [])</text>
+  <text x="278" y="192" font-family="ui-monospace, monospace" font-size="10.5" fill="#B45309">uncertain/settle (0.75)</text>
+  <line x1="476" y1="154" x2="519" y2="154" stroke="#B45309" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <rect x="523" y="72" width="195" height="164" rx="8" fill="#FFFFFF" stroke="#134E4A" stroke-width="2"/>
+  <rect x="523" y="72" width="195" height="28" rx="7" fill="#134E4A"/>
+  <text x="620" y="91" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F8FA">src/main.yant</text>
+  <text x="535" y="124" font-family="ui-monospace, monospace" font-size="11" fill="#1E293B">10-Tick Arena Loop</text>
+  <text x="535" y="146" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">assert(sum == 9000 E)</text>
+  <text x="535" y="168" font-family="ui-monospace, monospace" font-size="10.5" fill="#134E4A">assert(rc_live() == 0)</text>
+  <line x1="718" y1="154" x2="761" y2="154" stroke="#134E4A" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <rect x="765" y="72" width="171" height="164" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+  <rect x="765" y="72" width="171" height="28" rx="7" fill="#475569"/>
+  <text x="850" y="91" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#F7F8FA">arena_svg.yant</text>
+  <text x="777" y="124" font-family="ui-monospace, monospace" font-size="11" fill="#1E293B">HTML5 + SVG View</text>
+  <text x="777" y="146" font-family="ui-monospace, monospace" font-size="10.5" fill="#475569">BLAKE2b World Hash</text>
+  <text x="777" y="168" font-family="ui-monospace, monospace" font-size="10.5" fill="#134E4A">./memory/terrarium</text>
+  <text x="480" y="276" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#475569">Conservation Invariant: E_forager + E_trader + E_hoarder + E_treasury == 9000 E across every tick</text>
+</svg>

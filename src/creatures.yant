@@ -1,0 +1,89 @@
+mod creatures
+
+pub trait CreatureBrain {
+    fn decide_action(b: Self, energy: i64, food: i64) -> str
+}
+
+pub fn make_survival_gate(min_energy: i64) -> fn(e: i64) -> bool {
+    return fn(e: i64) -> bool {
+        return e >= min_energy
+    }
+}
+
+pub struct ForagerBrain {
+    harvest_bonus: i64,
+}
+
+pub struct TraderBrain {
+    risk_floor: i64,
+}
+
+pub struct HoarderBrain {
+    reserve_target: i64,
+}
+
+impl CreatureBrain for ForagerBrain {
+    fn decide_action(b: ForagerBrain, energy: i64, food: i64) -> str {
+        let gate: fn(e: i64) -> bool = make_survival_gate(250)
+        if !gate(energy) {
+            return "REST"
+        }
+        if food > 0 && b.harvest_bonus > 0 {
+            return "FORAGE"
+        }
+        return "SCOUT"
+    }
+}
+
+impl CreatureBrain for TraderBrain {
+    fn decide_action(b: TraderBrain, energy: i64, food: i64) -> str {
+        let gate: fn(e: i64) -> bool = make_survival_gate(b.risk_floor)
+        if !gate(energy) {
+            return "REST"
+        }
+        if energy < b.risk_floor + 200 {
+            let proposal: uncertain[str] = uncertain("TRADE", 0.60)
+            return match settle(proposal, 0.75) {
+                Some(v) => v,
+                None => "HOLD",
+            }
+        }
+        if food >= 0 {
+            return "TRADE"
+        }
+        return "HOLD"
+    }
+}
+
+impl CreatureBrain for HoarderBrain {
+    fn decide_action(b: HoarderBrain, energy: i64, food: i64) -> str {
+        if energy < b.reserve_target {
+            return "HOARD"
+        }
+        if food > 0 {
+            return "STORE"
+        }
+        return "REST"
+    }
+}
+
+pub fn step_brain[B: CreatureBrain](brain: B, energy: i64, food: i64) -> str {
+    return brain.decide_action(energy, food)
+}
+
+pub fn test_creatures_and_traits() {
+    let gate: fn(e: i64) -> bool = make_survival_gate(500)
+    assert(gate(500))
+    assert(!gate(499))
+
+    let forager: ForagerBrain = ForagerBrain { harvest_bonus: 10 }
+    assert_str_eq(step_brain(forager, 1000, 5), "FORAGE")
+    assert_str_eq(step_brain(forager, 100, 5), "REST")
+
+    let trader: TraderBrain = TraderBrain { risk_floor: 400 }
+    assert_str_eq(step_brain(trader, 900, 2), "TRADE")
+    assert_str_eq(step_brain(trader, 450, 2), "HOLD")
+
+    let hoarder: HoarderBrain = HoarderBrain { reserve_target: 3200 }
+    assert_str_eq(step_brain(hoarder, 2500, 3), "HOARD")
+}
