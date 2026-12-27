@@ -5,7 +5,7 @@
 <h1 align="center">Terrarium (<code>v0.1.0</code>)</h1>
 
 <p align="center">
-  <strong>Living Ecosystem &amp; Micro-Economy Arena where conservation of energy is enforced at compile time by <a href="https://github.com/benthica/isurus">Isurus</a> (<code>v2.9</code>).</strong>
+  <strong>Living Ecosystem &amp; Micro-Economy Arena where conservation of energy is enforced at compile time by <a href="https://github.com/benthica/isurus">Isurus</a> (<code>v3.5.0</code>).</strong>
 </p>
 
 ## Pure Isurus Architecture
