@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/terrarium_architecture.svg" width="100%" alt="Terrarium — Living Ecosystem &amp; Conservation Arena">
+  <img src="assets/brand/banner.jpg" width="100%" alt="Terrarium banner">
 </p>
 
 <h1 align="center">Terrarium (<code>v0.1.0</code>)</h1>
@@ -9,6 +9,10 @@
 </p>
 
 ## Pure Isurus Architecture
+
+<p align="center">
+  <img src="assets/terrarium_architecture.svg" width="100%" alt="Terrarium — Living Ecosystem &amp; Conservation Arena">
+</p>
 
 | Module | Role &amp; Compiler Guarantee |
 | :--- | :--- |
