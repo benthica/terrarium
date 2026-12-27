@@ -11,6 +11,10 @@ fn fmt_row(tick: i64, fa: str, fe: i64, ta: str, te: i64, ha: str, he: i64, tr: 
 }
 
 fn run_arena() -> i64 uses [IO, FS.Write("./memory/*")] {
+    print(" ╔╦╗ ╔═╗ ╦═╗ ╦═╗ ╔═╗ ╦═╗ ╦ ╦ ╦ ╔╦╗")
+    print("  ║  ║╣  ╠╦╝ ╠╦╝ ╠═╣ ╠╦╝ ║ ║ ║ ║║║")
+    print("  ╩  ╚═╝ ╩╚═ ╩╚═ ╩ ╩ ╩╚═ ╩ ╚═╝ ╩ ╩  v0.1")
+    print(" ────────────────────────────────────────")
     print("=== Terrarium v0.1 — Living Ecosystem & Conservation Arena ===")
     let forager: ForagerBrain = ForagerBrain { harvest_bonus: 15 }
     let trader: TraderBrain = TraderBrain { risk_floor: 400 }
